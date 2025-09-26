@@ -1,0 +1,24 @@
+version: '3.9'
+services:
+  backend:
+    build: ./backend
+    environment:
+      - PORT=4000
+      - STORAGE=${STORAGE:-LOCAL}
+      - LOCAL_PDF_PATH=/app/data/document.pdf
+      - S3_BUCKET
+      - S3_KEY
+      - AWS_REGION
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+    volumes:
+      - ./backend/data:/app/data:ro
+    ports:
+      - "4000:4000"
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:5173"
+
